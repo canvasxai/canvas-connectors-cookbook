@@ -1,6 +1,6 @@
 # SDK Notes
 
-The cookbook ships one workflow in four stacks:
+The starter Linear-to-Slack workflow ships in four stacks:
 
 1. Claude Agent SDK.
 2. OpenAI SDK.
@@ -8,6 +8,8 @@ The cookbook ships one workflow in four stacks:
 4. Raw HTTP.
 
 All four versions do the same job: find a Linear issue through Canvas Connectors, summarize it, and post the summary to Slack.
+
+The additional cookbook recipes currently ship in OpenAI SDK and raw HTTP stacks. The OpenAI versions show model-managed remote MCP. The raw HTTP versions show the exact JSON-RPC calls and share helpers for MCP response parsing, Slack posting, and optional Linear issue creation.
 
 ## Shared Environment
 
@@ -25,6 +27,8 @@ ANTHROPIC_API_KEY=replace-with-anthropic-api-key
 OPENAI_API_KEY=replace-with-openai-api-key
 OPENAI_MODEL=replace-with-openai-responses-model
 ```
+
+Additional recipes use the variables documented in `.env.example`, such as `BRIEF_ENTITY_QUERY`, `MEETING_QUERY`, `PRD_QUERY`, `CLICKUP_TASK_QUERY`, and `LINEAR_RELEASE_QUERY`.
 
 ## Claude Agent SDK
 
@@ -169,6 +173,20 @@ Operational notes:
 - Parse tool results defensively because MCP content is an array.
 - Add retries only for safe reads.
 
+## Additional Recipes
+
+Each additional recipe has an OpenAI SDK command and a raw HTTP command:
+
+| Recipe | OpenAI SDK | Raw HTTP |
+| --- | --- | --- |
+| Project brief to Slack | `pnpm openai:project-brief` | `pnpm http:project-brief` |
+| Latest meeting recap to Slack | `pnpm openai:meeting-recap` | `pnpm http:meeting-recap` |
+| PRD to Linear issue drafts | `pnpm openai:prd-to-linear` | `pnpm http:prd-to-linear` |
+| ClickUp reminders to Slack | `pnpm openai:clickup-reminders` | `pnpm http:clickup-reminders` |
+| Linear release-risk digest | `pnpm openai:linear-risk-digest` | `pnpm http:linear-risk-digest` |
+
+Default aliases such as `pnpm project-brief` and `pnpm meeting-recap` point to the OpenAI SDK versions.
+
 ## Choosing A Flavor
 
 | Flavor | Best For | Main Tradeoff |
@@ -178,7 +196,7 @@ Operational notes:
 | LangChain | Existing LangChain apps. | More orchestration surface to configure. |
 | Raw HTTP | Minimal services and debugging. | You own the MCP client details. |
 
-## Adding The Next Recipe
+## Adding Another Recipe
 
 Use this structure for future examples:
 
@@ -195,9 +213,4 @@ Each recipe should include:
 - A short README section.
 - A path that can run against the public MCP surface.
 
-Good next recipes:
-
-- Summarize the latest Fireflies meeting into a Linear comment.
-- Find stale Linear issues and draft Slack reminders.
-- Pull Notion launch notes and create a ClickUp task list.
-- Search Google Drive for customer context before updating a CRM note.
+Good next additions are the later examples in [Example Roadmap](example-roadmap.md), once the public MCP schema exposes those source filters directly.
