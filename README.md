@@ -9,6 +9,13 @@ The first recipe reads a Linear issue through the Canvas Connectors MCP server, 
 - LangChain
 - Raw HTTP with no agent framework
 
+## Docs Included
+
+- [Developer Guide](docs/developer-guide.md): sign-up, API keys, MCP client setup, tool reference, app integrations, SDK guidance, and first calls.
+- [How Connectors Works](docs/how-connectors-works.md): approval, execution, result, and audit-log flow with diagrams.
+- [Security And Deployment](docs/security-and-deployment.md): permissions, audit behavior, data handling, sandbox, cloud, and air-gapped deployment options.
+- [SDK Notes](docs/sdk-notes.md): stack-specific implementation notes for Claude Agent SDK, OpenAI SDK, LangChain, and raw HTTP.
+
 ## What This Example Does
 
 1. Uses Canvas Connectors MCP to find a Linear issue.
@@ -95,6 +102,11 @@ examples/
   openai-sdk/linear-to-slack.ts
   langchain/linear-to-slack.ts
   raw-http/linear-to-slack.ts
+docs/
+  developer-guide.md
+  how-connectors-works.md
+  security-and-deployment.md
+  sdk-notes.md
 ```
 
 Each file is intentionally small enough to copy into your own project.
